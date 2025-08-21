@@ -142,7 +142,7 @@ Lambda functions deployed: CreateEvent, GetEvents, Subscribe
 
 #### Event Creation
 ![Event Creation Form](screenshots/event_creation.png)
-![Event Creation Success](screenshots/event_success.png)
+![Event Creation Success](screenshots/events_success.png)
 ![Events Stored in DynamoDB](screenshots/events_item_in_table.png)
 
 ## 📁 Project Structure
