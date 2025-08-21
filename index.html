@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Announcements - Stay Connected</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .nav-logo i {
+            margin-right: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #667eea;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 0 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .floating-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            position: absolute;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .floating-card:nth-child(1) {
+            top: 0;
+            left: 0;
+            animation-delay: 0s;
+        }
+
+        .floating-card:nth-child(2) {
+            top: 50%;
+            right: 0;
+            animation-delay: 1s;
+        }
+
+        .floating-card:nth-child(3) {
+            bottom: 0;
+            left: 50%;
+            animation-delay: 2s;
+        }
+
+        .floating-card i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .floating-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .floating-card p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: white;
+            padding: 80px 0;
+            margin-top: -40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-item i {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 i {
+            color: #667eea;
+            margin-right: 0.5rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        /* Subscribe Section */
+        .subscribe-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 80px 0;
+        }
+
+        .subscription-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .subscription-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .subscription-benefits h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .subscription-benefits ul {
+            list-style: none;
+        }
+
+        .subscription-benefits li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .subscription-benefits li i {
+            color: #28a745;
+            margin-right: 0.5rem;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        label i {
+            color: #667eea;
+            margin-right: 0.5rem;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Create Event Section */
+        .create-event-section {
+            background: white;
+            padding: 80px 0;
+        }
+
+        .create-event-card {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Events Section */
+        .events-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 80px 0;
+        }
+
+        .event-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            align-items: end;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        .filter-group select {
+            min-width: 150px;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid #667eea;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .event-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .event-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-category {
+            background: #667eea;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .event-date {
+            display: flex;
+            align-items: center;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .event-date i {
+            margin-right: 0.5rem;
+        }
+
+        .event-location {
+            display: flex;
+            align-items: center;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .event-location i {
+            margin-right: 0.5rem;
+            color: #28a745;
+        }
+
+        .event-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .event-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .event-time {
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        .event-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Messages */
+        .message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .message i {
+            font-size: 1.2rem;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .loading i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .loading p {
+            font-size: 1.1rem;
+        }
+
+        .no-events {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 3rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .no-events i {
+            font-size: 3rem;
+            color: #ccc;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #333;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #667eea;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #764ba2;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.5rem;
+            border: 1px solid #666;
+            border-radius: 5px;
+            background: #444;
+            color: white;
+        }
+
+        .newsletter-form button {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+            color: #ccc;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-to-top:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .loading-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .loading-content i {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        /* Past Events Styling */
+        .past-event {
+            opacity: 0.7;
+            background: #f8f9fa;
+        }
+
+        .event-status {
+            padding: 0.2rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .event-status.upcoming {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .event-status.past {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 2rem 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 1rem 0;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .subscription-content {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .event-filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .floating-card {
+                position: relative;
+                margin: 1rem;
+            }
+
+            .hero-image {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-calendar-alt"></i>
+                <span>EventHub</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#events" class="nav-link">Events</a></li>
+                <li><a href="#subscribe" class="nav-link">Subscribe</a></li>
+                <li><a href="#create" class="nav-link">Create Event</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Never Miss an Event Again</h1>
+                <p>Stay connected with the latest events, create memorable experiences, and build your community.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('events')">
+                        <i class="fas fa-calendar-check"></i> View Events
+                    </button>
+                    <button class="btn btn-secondary" onclick="scrollToSection('subscribe')">
+                        <i class="fas fa-bell"></i> Get Notified
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Community Events</h3>
+                    <p>Join local gatherings</p>
+                </div>
+                <div class="floating-card">
+                    <i class="fas fa-rocket"></i>
+                    <h3>Tech Meetups</h3>
+                    <p>Learn and network</p>
+                </div>
+                <div class="floating-card">
+                    <i class="fas fa-music"></i>
+                    <h3>Entertainment</h3>
+                    <p>Fun and excitement</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3 id="totalEvents">0</h3>
+                    <p>Total Events</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-users"></i>
+                    <h3 id="totalSubscribers">500+</h3>
+                    <p>Subscribers</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-bell"></i>
+                    <h3 id="notificationsSent">1K+</h3>
+                    <p>Notifications Sent</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-heart"></i>
+                    <h3>99%</h3>
+                    <p>Satisfaction Rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Email Subscription Section -->
+    <section id="subscribe" class="subscribe-section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-envelope"></i> Subscribe to Event Notifications</h2>
+                <p>Get instant notifications when new events are created</p>
+            </div>
+            
+            <div class="subscription-card">
+                <div class="subscription-content">
+                    <div class="subscription-benefits">
+                        <h3>Why Subscribe?</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Instant email notifications</li>
+                            <li><i class="fas fa-check"></i> Never miss important events</li>
+                            <li><i class="fas fa-check"></i> Free and easy to unsubscribe</li>
+                            <li><i class="fas fa-check"></i> Personalized event recommendations</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subscription-form">
+                        <form id="subscribeForm">
+                            <div class="form-group">
+                                <label for="email">
+                                    <i class="fas fa-envelope"></i> Email Address
+                                </label>
+                                <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fas fa-bell"></i> Subscribe Now
+                            </button>
+                        </form>
+                        <div id="subscribeMessage"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Create Event Section -->
+    <section id="create" class="create-event-section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-plus-circle"></i> Create New Event</h2>
+                <p>Share your event with the community</p>
+            </div>
+            
+            <div class="create-event-card">
+                <form id="eventForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="title">
+                                <i class="fas fa-heading"></i> Event Title
+                            </label>
+                            <input type="text" id="title" name="title" placeholder="Enter event title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">
+                                <i class="fas fa-calendar"></i> Event Date & Time
+                            </label>
+                            <input type="datetime-local" id="date" name="date" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location">
+                            <i class="fas fa-map-marker-alt"></i> Location
+                        </label>
+                        <input type="text" id="location" name="location" placeholder="Enter event location" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">
+                            <i class="fas fa-align-left"></i> Event Description
+                        </label>
+                        <textarea id="description" name="description" placeholder="Tell us about your event..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">
+                            <i class="fas fa-tags"></i> Category
+                        </label>
+                        <select id="category" name="category" required>
+                            <option value="">Select a category</option>
+                            <option value="conference">Conference</option>
+                            <option value="workshop">Workshop</option>
+                            <option value="meetup">Meetup</option>
+                            <option value="social">Social</option>
+                            <option value="sports">Sports</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="educational">Educational</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-plus"></i> Create Event
+                    </button>
+                </form>
+                <div id="eventMessage"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events List Section -->
+    <section id="events" class="events-section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-calendar-alt"></i> Upcoming Events</h2>
+                <p>Discover amazing events happening in your area</p>
+            </div>
+            
+            <!-- Event Filters -->
+            <div class="event-filters">
+                <div class="filter-group">
+                    <label for="categoryFilter">Filter by Category:</label>
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="conference">Conference</option>
+                        <option value="workshop">Workshop</option>
+                        <option value="meetup">Meetup</option>
+                        <option value="social">Social</option>
+                        <option value="sports">Sports</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="educational">Educational</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="sortBy">Sort by:</label>
+                    <select id="sortBy">
+                        <option value="date">Date</option>
+                        <option value="title">Title</option>
+                        <option value="created">Recently Added</option>
+                    </select>
+                </div>
+                <button class="btn btn-secondary" onclick="loadEvents()">
+                    <i class="fas fa-refresh"></i> Refresh
+                </button>
+            </div>
+            
+            <div id="eventsContainer">
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading events...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-calendar-alt"></i> EventHub</h3>
+                    <p>Your premier destination for discovering and creating amazing events.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#events">Events</a></li>
+                        <li><a href="#subscribe">Subscribe</a></li>
+                        <li><a href="#create">Create Event</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to get updates about new features and events.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your email">
+                        <button class="btn btn-primary">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EventHub. All rights reserved. Built with AWS Services.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-content">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <script>
+        // REPLACE THIS URL WITH YOUR ACTUAL API GATEWAY URL FROM TERRAFORM OUTPUT
+        const API_BASE_URL = 'https://sh6454j4r4.execute-api.us-east-1.amazonaws.com/prod';
+
+        // Global variables
+        let allEvents = [];
+        let isLoading = false;
+
+        // DOM Elements
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        const backToTopButton = document.getElementById('backToTop');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            setupEventListeners();
+            loadEvents();
+        });
+
+        // Initialize application
+        function initializeApp() {
+            // Setup mobile navigation
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+
+            // Close mobile menu when clicking on links
+            document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }));
+
+            // Back to top button
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 100) {
+                    backToTopButton.style.display = 'flex';
+                } else {
+                    backToTopButton.style.display = 'none';
+                }
+            });
+
+            backToTopButton.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Subscribe form
+            document.getElementById('subscribeForm').addEventListener('submit', handleSubscription);
+            
+            // Event creation form
+            document.getElementById('eventForm').addEventListener('submit', handleEventCreation);
+            
+            // Event filters
+            document.getElementById('categoryFilter').addEventListener('change', filterEvents);
+            document.getElementById('sortBy').addEventListener('change', sortEvents);
+        }
+
+        // Handle email subscription
+        async function handleSubscription(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const messageDiv = document.getElementById('subscribeMessage');
+            
+            if (!email) {
+                showMessage(messageDiv, 'Please enter a valid email address.', 'error');
+                return;
+            }
+
+            if (!validateEmail(email)) {
+                showMessage(messageDiv, 'Please enter a valid email address.', 'error');
+                return;
+            }
+            
+            showLoading(true);
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/subscribe`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email: email })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showMessage(messageDiv, data.message, 'success');
+                    document.getElementById('subscribeForm').reset();
+                } else {
+                    showMessage(messageDiv, data.error || 'Subscription failed', 'error');
+                }
+            } catch (error) {
+                console.error('Subscription error:', error);
+                showMessage(messageDiv, 'Network error. Please check your API Gateway URL and try again.', 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // Handle event creation
+        async function handleEventCreation(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const eventData = {
+                title: formData.get('title').trim(),
+                date: formData.get('date'),
+                location: formData.get('location').trim(),
+                description: formData.get('description').trim(),
+                category: formData.get('category')
+            };
+            
+            // Validate required fields
+            if (!eventData.title || !eventData.date || !eventData.location || !eventData.description || !eventData.category) {
+                showMessage(document.getElementById('eventMessage'), 'Please fill in all required fields.', 'error');
+                return;
+            }
+            
+            // Validate date is in the future
+            const eventDate = new Date(eventData.date);
+            const now = new Date();
+            if (eventDate <= now) {
+                showMessage(document.getElementById('eventMessage'), 'Event date must be in the future.', 'error');
+                return;
+            }
+            
+            const messageDiv = document.getElementById('eventMessage');
+            showLoading(true);
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/events`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(eventData)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showMessage(messageDiv, data.message, 'success');
+                    document.getElementById('eventForm').reset();
+                    loadEvents(); // Refresh events list
+                    
+                    // Scroll to events section to show the new event
+                    setTimeout(() => {
+                        scrollToSection('events');
+                    }, 1000);
+                } else {
+                    showMessage(messageDiv, data.error || 'Failed to create event', 'error');
+                }
+            } catch (error) {
+                console.error('Event creation error:', error);
+                showMessage(messageDiv, 'Network error. Please check your API Gateway URL and try again.', 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // Load and display events
+        async function loadEvents() {
+            const container = document.getElementById('eventsContainer');
+            
+            if (!isLoading) {
+                container.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i><p>Loading events...</p></div>';
+            }
+            
+            isLoading = true;
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/events`);
+                const data = await response.json();
+                
+                if (response.ok && data.events) {
+                    allEvents = data.events;
+                    displayEvents(allEvents);
+                    updateStats(data);
+                } else {
+                    container.innerHTML = '<div class="no-events"><i class="fas fa-calendar-times"></i><p>No events found. Create the first event!</p></div>';
+                }
+            } catch (error) {
+                console.error('Error loading events:', error);
+                container.innerHTML = `<div class="message error"><i class="fas fa-exclamation-triangle"></i>Error loading events. Please check your API Gateway URL and refresh the page.</div>`;
+            } finally {
+                isLoading = false;
+            }
+        }
+
+        // Display events in the grid
+        function displayEvents(events) {
+            const container = document.getElementById('eventsContainer');
+            
+            if (events.length === 0) {
+                container.innerHTML = '<div class="no-events"><i class="fas fa-calendar-times"></i><p>No events match your filters.</p></div>';
+                return;
+            }
+            
+            const eventsHTML = events.map(event => {
+                const eventDate = new Date(event.date);
+                const isUpcoming = eventDate > new Date();
+                const formattedDate = eventDate.toLocaleDateString('en-US', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                return `
+                    <div class="event-card ${!isUpcoming ? 'past-event' : ''}">
+                        <div class="event-header">
+                            <div>
+                                <div class="event-title">${escapeHtml(event.title)}</div>
+                                ${!isUpcoming ? '<span class="event-status past">Past Event</span>' : '<span class="event-status upcoming">Upcoming</span>'}
+                            </div>
+                            <div class="event-category">${escapeHtml(event.category || 'Other')}</div>
+                        </div>
+                        
+                        <div class="event-date">
+                            <i class="fas fa-calendar-alt"></i>
+                            ${formattedDate}
+                        </div>
+                        
+                        <div class="event-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            ${escapeHtml(event.location)}
+                        </div>
+                        
+                        <div class="event-description">
+                            ${escapeHtml(event.description)}
+                        </div>
+                        
+                        <div class="event-footer">
+                            <div class="event-time">
+                                Created: ${new Date(event.createdAt).toLocaleDateString()}
+                            </div>
+                            <div class="event-actions">
+                                ${isUpcoming ? '<button class="btn btn-small btn-primary" onclick="shareEvent(\'' + event.eventId + '\')"><i class="fas fa-share"></i></button>' : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            container.innerHTML = `<div class="events-grid">${eventsHTML}</div>`;
+        }
+
+        // Filter events by category
+        function filterEvents() {
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            
+            let filteredEvents = allEvents;
+            if (categoryFilter) {
+                filteredEvents = allEvents.filter(event => event.category === categoryFilter);
+            }
+            
+            displayEvents(filteredEvents);
+        }
+
+        // Sort events
+        function sortEvents() {
+            const sortBy = document.getElementById('sortBy').value;
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            
+            let eventsToSort = categoryFilter ? 
+                allEvents.filter(event => event.category === categoryFilter) : 
+                [...allEvents];
+            
+            switch(sortBy) {
+                case 'date':
+                    eventsToSort.sort((a, b) => new Date(a.date) - new Date(b.date));
+                    break;
+                case 'title':
+                    eventsToSort.sort((a, b) => a.title.localeCompare(b.title));
+                    break;
+                case 'created':
+                    eventsToSort.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+                    break;
+            }
+            
+            displayEvents(eventsToSort);
+        }
+
+        // Update statistics
+        function updateStats(data) {
+            document.getElementById('totalEvents').textContent = data.totalEvents || allEvents.length;
+        }
+
+        // Share event function
+        function shareEvent(eventId) {
+            const event = allEvents.find(e => e.eventId === eventId);
+            if (event) {
+                const shareText = `Check out this event: ${event.title} on ${new Date(event.date).toLocaleDateString()} at ${event.location}`;
+                
+                if (navigator.share) {
+                    navigator.share({
+                        title: event.title,
+                        text: shareText,
+                        url: window.location.href
+                    });
+                } else {
+                    // Fallback: copy to clipboard
+                    navigator.clipboard.writeText(shareText).then(() => {
+                        alert('Event details copied to clipboard!');
+                    });
+                }
+            }
+        }
+
+        // Utility functions
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        function showMessage(container, message, type) {
+            const iconClass = type === 'success' ? 'fas fa-check-circle' : 
+                             type === 'error' ? 'fas fa-exclamation-triangle' : 
+                             'fas fa-info-circle';
+            
+            container.innerHTML = `
+                <div class="message ${type}">
+                    <i class="${iconClass}"></i>
+                    ${message}
+                </div>
+            `;
+            
+            // Auto-hide success messages after 5 seconds
+            if (type === 'success') {
+                setTimeout(() => {
+                    container.innerHTML = '';
+                }, 5000);
+            }
+        }
+
+        function showLoading(show) {
+            loadingOverlay.style.display = show ? 'flex' : 'none';
+        }
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, function(m) { return map[m]; });
+        }
+    </script>
+</body>
+</html>
