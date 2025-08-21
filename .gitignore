@@ -1,0 +1,28 @@
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# Logs
+*.log
+
+# AWS
+.aws/
+*.pem
+*.key
+
+# Node (if you later add frontend tooling)
+node_modules/
+
+# Terraform (if you add IaC)
+.terraform/
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl
