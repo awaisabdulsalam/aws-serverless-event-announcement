@@ -18,11 +18,15 @@ venv/
 *.pem
 *.key
 
-# Node (if you later add frontend tooling)
-node_modules/
-
-# Terraform (if you add IaC)
+# # Terraform
 .terraform/
 *.tfstate
-*.tfstate.backup
-.terraform.lock.hcl
+*.tfstate.*
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
