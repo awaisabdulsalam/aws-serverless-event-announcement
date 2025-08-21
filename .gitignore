@@ -30,3 +30,6 @@ override.tf.json
 .terraformrc
 terraform.rc
 
+*.tfstate
+*.tfstate.*
+terraform.tfvars
